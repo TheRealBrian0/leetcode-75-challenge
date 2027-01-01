@@ -1,15 +1,15 @@
 class Solution {
     public int[] twoSum(int[] num, int target) {
-        int left=0;
-        int right=1;
-        while(left<num.length && right<num.length){
-            int curr = Math.abs(Math.abs(num[left])-Math.abs(num[right]));
-            if(curr<target){
-                right++;
-            }else if(curr>target){
-                left--;
-            }else if(curr==target){
-                return new int[]{left+1,right+1};
+        int left = 0;
+        int right = num.length-1;
+        while(left<right){
+            if(num[left]+num[right] == target){
+                return new int[]{left+1, right+1};
+            }
+            if(num[left]+num[right]>target){
+                right--;
+            }else if(num[left]+num[right]<target){
+                left++;
             }
         }
         return null;
