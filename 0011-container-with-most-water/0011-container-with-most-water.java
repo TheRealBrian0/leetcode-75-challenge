@@ -12,8 +12,7 @@ class Solution {
         while(l<r){
             //check volume        
             System.out.println(l+" "+r);
-            int minSide = Math.min(height[l],height[r]);
-            int vol = minSide * (r-l+1);
+            int vol = Math.min(height[l],height[r]) * (r-l);
             maxVal = Math.max(vol,maxVal);
             if(height[l]>height[r]){
                 r--;
